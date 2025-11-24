@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Flor de agua — Tienda</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img src="logo.png" alt="Flor de agua" class="brand-logo">
+        <div class="brand-text">
+          <h1>Flor de agua</h1>
+          <p class="tagline">Jabones artesanales</p>
+        </div>
+      </div>
+      <nav class="top-nav">
+        <a href="index.html" class="nav-link">Inicio</a>
+        <a href="galeria.html" class="nav-link">Galería</a>
+        <a href="https://www.instagram.com/flor_deagua24/" target="_blank" class="nav-link">Instagram</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container shop-page">
+    <h2>Productos</h2>
+
+    <div class="products-grid">
+
+      <!-- X1 -->
+      <div class="product">
+        <img src="Imagenes/1.jpg" alt="Jabón individual">
+        <h3>Jabón individual</h3>
+        <p class="price" data-price="99">$99</p>
+        <p>Incluye 1 jabón. Elige el aroma.</p>
+
+        <div class="product-actions">
+          <label>Aroma
+            <select class="variant-select">
+              <option>Lavanda</option>
+              <option>Romero</option>
+              <option>Carbón Activado</option>
+              <option>Café</option>
+            </select>
+          </label>
+
+          <label>Cant.
+            <input class="qty-fixed" type="number" value="1" disabled>
+          </label>
+
+          <button class="add-to-cart" data-name="Jabón X1" data-price="99" data-fixedqty="1">Agregar</button>
+        </div>
+      </div>
+
+      <!-- X5 -->
+      <div class="product">
+        <img src="Imagenes/G1.jpg" alt="Paquete 5">
+        <h3>Paquete 5 jabones</h3>
+        <p class="price" data-price="450">$450</p>
+        <p>Incluye 5 jabones del aroma que elijas.</p>
+
+        <div class="product-actions">
+          <label>Aroma
+            <select class="variant-select">
+              <option>Lavanda</option>
+              <option>Romero</option>
+              <option>Carbón Activado</option>
+              <option>Café</option>
+            </select>
+          </label>
+
+          <label>Cant.
+            <input class="qty-fixed" type="number" value="5" disabled>
+          </label>
+
+          <button class="add-to-cart" data-name="Paquete X5" data-price="450" data-fixedqty="5">Agregar</button>
+        </div>
+      </div>
+
+      <!-- X7 -->
+      <div class="product">
+        <img src="Imagenes/G2.jpg" alt="Paquete 7">
+        <h3>Paquete 7 jabones</h3>
+        <p class="price" data-price="600">$600</p>
+        <p>Incluye 7 jabones del aroma que elijas.</p>
+
+        <div class="product-actions">
+          <label>Aroma
+            <select class="variant-select">
+              <option>Lavanda</option>
+              <option>Romero</option>
+              <option>Carbón Activado</option>
+              <option>Café</option>
+            </select>
+          </label>
+
+          <label>Cant.
+            <input class="qty-fixed" type="number" value="7" disabled>
+          </label>
+
+          <button class="add-to-cart" data-name="Paquete X7" data-price="600" data-fixedqty="7">Agregar</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CARRITO -->
+    <aside class="cart">
+      <h3>Carrito</h3>
+
+      <div id="cartItems">Tu carrito está vacío</div>
+
+      <div class="cart-totals">
+        <div>Subtotal: <span id="subtotal">$0</span></div>
+        <div>Total: <strong id="grandTotal">$0</strong></div>
+      </div>
+
+      <button id="checkoutBtn" class="primary" disabled>Pagar</button>
+    </aside>
+  </main>
+
+  <!-- MODAL PAGO -->
+  <div id="paymentModal" class="modal">
+    <div class="modal-panel payment-real">
+      <button class="modal-close" id="closeModal">✕</button>
+
+      <h2 class="pay-title">Pago seguro</h2>
+
+      <!-- Logos aquí -->
+      <div class="card-brands-inline">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/American_Express_logo_%282018%29.svg/960px-American_Express_logo_%282018%29.svg.png">
+      </div>
+
+      <form id="paymentForm" class="payment-form">
+        <label>Nombre en la tarjeta
+          <input id="cardName" required>
+        </label>
+
+        <label>Número de tarjeta
+          <input id="cardNumber" required>
+        </label>
+
+        <div class="row">
+          <label>Expira
+            <input id="exp" required placeholder="MM/AA">
+          </label>
+          <label>CVC
+            <input id="cvc" required>
+          </label>
+        </div>
+
+        <h3>Datos de envío</h3>
+
+        <label>Nombre completo
+          <input id="shipName" required>
+        </label>
+        <label>Dirección
+          <input id="shipAddress" required>
+        </label>
+        <label>Ciudad
+          <input id="shipCity" required>
+        </label>
+        <label>Estado / CP
+          <input id="shipPostal" required>
+        </label>
+        <label>Teléfono
+          <input id="shipPhone" required>
+        </label>
+
+        <div class="amount-row">
+          <span>Total:</span> <strong id="totalAmount">$0</strong>
+        </div>
+
+        <button id="payNow" class="primary full">Pagar ahora</button>
+      </form>
+
+      <div id="processing" class="processing">
+        <div class="spinner"></div>
+        <p>Procesando pago…</p>
+      </div>
+
+      <div id="success" class="success">
+        <h3>Pago aprobado</h3>
+        <p id="receiptText"></p>
+
+        <div class="receipt">
+          <p><strong>Pedido:</strong> <span id="receiptProduct"></span></p>
+          <p><strong>Monto:</strong> <span id="receiptAmount"></span></p>
+          <div id="receiptShipping"></div>
+        </div>
+
+        <a href="https://wa.me/524443127742" target="_blank" class="primary">Enviar comprobante</a>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
